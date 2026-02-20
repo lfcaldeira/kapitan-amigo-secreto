@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ inventory.parameters.app.name }}
+  namespace: {{ inventory.parameters.app.argocd_namespace }}
+spec:
+  project: {{ inventory.parameters.app.project }}
+
+  source:
+    repoURL: {{ inventory.parameters.app.repo_url }}
+    targetRevision: {{ inventory.parameters.app.revision }}
+    path: {{ inventory.parameters.app.path }}
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ inventory.parameters.app.destination_namespace }}
+
+  syncPolicy:
+{% if inventory.parameters.app.automated_sync %}
+    automated:
+      prune: true
+      selfHeal: true
+{% endif %}
+    syncOptions:
+      - CreateNamespace=true
