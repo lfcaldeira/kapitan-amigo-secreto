@@ -3,9 +3,10 @@ classes:
 
 parameters:
   kapitan:
+    vars:
+      target: dev
     compile:
       - input_type: jinja2
-        jinja2:
-          input_paths:
-            - templates
-          output_path: manifests
+        input_paths:
+          - templates/
+        output_path: manifests
